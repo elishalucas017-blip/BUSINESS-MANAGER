@@ -159,7 +159,7 @@ export default function Home() {
   const [businessName, setBusinessName] = useState("");
   const [setupName, setSetupName] = useState("");
   const [currency, setCurrency] = useState<"TZS" | "USD">("TZS");
-
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
   const [sales, setSales] = useState<Sale[]>([]);
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
@@ -233,7 +233,8 @@ export default function Home() {
           router.replace("/login");
           return;
         }
-
+const { data: prof } = await supabase.from("profiles").select("system_role").eq("id", session.user.id).single();
+if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
         if (!active) return;
 
         setUserName(
@@ -620,6 +621,14 @@ export default function Home() {
             ))}
           </nav>
 
+{isSuperAdmin && (
+  <a
+    href="/admin"
+    className="mt-2 block text-center px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm"
+  >
+    Super Admin
+  </a>
+)}
           <button onClick={logout} className="mt-auto text-left p-3 rounded-lg text-red-400 hover:bg-slate-800">
             ↪ {t.logout}
           </button>
@@ -636,6 +645,14 @@ export default function Home() {
               <button onClick={() => setLang("sw")} className={`px-3 py-2 rounded-lg text-sm ${lang === "sw" ? "bg-blue-600" : "bg-slate-800"}`}>SW</button>
               <button onClick={() => setLang("en")} className={`px-3 py-2 rounded-lg text-sm ${lang === "en" ? "bg-blue-600" : "bg-slate-800"}`}>EN</button>
               <button onClick={logout} className="md:hidden px-3 py-2 rounded-lg bg-red-900 text-sm">{t.logout}</button>
+              {isSuperAdmin && (
+  <a
+    href="/admin"
+    className="px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm"
+  >
+    Super Admin
+  </a>
+)}
             </div>
           </header>
 
