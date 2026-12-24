@@ -554,9 +554,10 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
   if (!businessId) {
     return (
       <main className="min-h-screen bg-[#060B19] text-white flex items-center justify-center p-5">
-        <div className="w-full max-w-md bg-[#0B1224] border border-slate-800 rounded-2xl p-7">
+        <div className="w-full max-w-md bg-[#0B1224] border border-indigo-500/30 rounded-2xl p-7">
           <h1 className="text-2xl font-bold mb-5">BUSINESS MANAGER</h1>
-          <h2 className="text-xl font-semibold mb-2">{t.setup}</h2>
+          <GrowthBanner userId={userId} plan={plan} onUpgradeClick={() => { setUpgradeReason("Fungua AI Msaidizi isiyo na kikomo na vipengele vyote (TZS 10,000/mwezi)."); setShowUpgrade(true); }} />
+            <h2 className="text-xl font-semibold mb-2">{t.setup}</h2>
 
           <input
             value={setupName}
@@ -600,7 +601,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
   return (
     <main className="min-h-screen bg-[#060B19] text-white">
       <div className="flex min-h-screen">
-        <aside className="hidden md:flex w-64 shrink-0 flex-col bg-[#0B1224] border-r border-slate-800 p-5">
+        <aside className="hidden md:flex w-64 shrink-0 flex-col bg-[#0B1224] border-r border-indigo-500/30 p-5">
           <h1 className="text-xl font-extrabold mb-1">
             BUSINESS<span className="text-blue-500">.</span>
           </h1>
@@ -635,7 +636,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
         </aside>
 
         <section className="flex-1 min-w-0">
-          <header className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-slate-800 bg-[#0B1224]">
+          <header className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-indigo-500/30 bg-[#0B1224]">
             <div>
               <h2 className="text-xl font-bold">{businessName}</h2>
               <p className="text-sm text-slate-400">{t.overview}</p>
@@ -659,7 +660,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
             </div>
           </header>
 
-          <div className="md:hidden flex gap-2 overflow-x-auto p-3 border-b border-slate-800">
+          <div className="md:hidden flex gap-2 overflow-x-auto p-3 border-b border-indigo-500/30">
             {menu.map((item) => (
               <button
                 key={item.id}
@@ -686,20 +687,20 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
                 </div>
 
                 <div className="grid lg:grid-cols-2 gap-5">
-                  <div className="bg-[#0B1224] border border-slate-800 rounded-2xl p-5">
+                  <div className="bg-[#0B1224] border border-indigo-500/30 rounded-2xl p-5">
                     <h3 className="font-semibold mb-4">{t.recentSales}</h3>
                     {sales.length === 0 ? <p className="text-slate-500 text-sm">{t.noData}</p> : sales.slice(0, 5).map((sale) => (
-                      <div key={sale.id} className="flex justify-between border-b border-slate-800 py-3 text-sm">
+                      <div key={sale.id} className="flex justify-between border-b border-indigo-500/30 py-3 text-sm">
                         <span>{sale.sale_date}</span>
                         <strong>{money(Number(sale.total_amount))}</strong>
                       </div>
                     ))}
                   </div>
 
-                  <div className="bg-[#0B1224] border border-slate-800 rounded-2xl p-5">
+                  <div className="bg-[#0B1224] border border-indigo-500/30 rounded-2xl p-5">
                     <h3 className="font-semibold mb-4">{t.recentExpenses}</h3>
                     {expenses.length === 0 ? <p className="text-slate-500 text-sm">{t.noData}</p> : expenses.slice(0, 5).map((expense) => (
-                      <div key={expense.id} className="flex justify-between gap-3 border-b border-slate-800 py-3 text-sm">
+                      <div key={expense.id} className="flex justify-between gap-3 border-b border-indigo-500/30 py-3 text-sm">
                         <span className="truncate">{expense.description}</span>
                         <strong>{money(Number(expense.amount))}</strong>
                       </div>
@@ -783,7 +784,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
             {tab === "ai" && (
               <Section title={t.ai}>
                 <div className="flex flex-col gap-4">
-                  <div className="bg-[#060B19] border border-slate-800 rounded-xl p-4 flex items-center gap-3">
+                  <div className="bg-[#060B19] border border-indigo-500/30 rounded-xl p-4 flex items-center gap-3">
                     <div className="text-4xl">🤖</div>
                     <div>
                       <h3 className="font-bold text-lg">BUSINESS MANAGER AI</h3>
@@ -791,7 +792,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
                     </div>
                   </div>
 
-                  <div className="min-h-72 max-h-[500px] overflow-y-auto bg-[#060B19] border border-slate-800 rounded-xl p-4 space-y-4">
+                  <div className="min-h-72 max-h-[500px] overflow-y-auto bg-[#060B19] border border-indigo-500/30 rounded-xl p-4 space-y-4">
                     {aiMessages.length === 0 && (
                       <div className="text-center py-12">
                         <div className="text-5xl mb-4">🤖</div>
@@ -852,7 +853,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="bg-[#0B1224] border border-slate-800 rounded-2xl p-5">
+    <div className="bg-[#0B1224] border border-indigo-500/30 rounded-2xl p-5">
       <h2 className="text-2xl font-bold mb-6">{title}</h2>
       {children}
     </div>
@@ -871,7 +872,7 @@ function RecordRow({
   deleteLabel: string;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-b border-slate-800 py-3 text-sm">
+    <div className="flex items-center justify-between gap-3 border-b border-indigo-500/30 py-3 text-sm">
       <span className="min-w-0 break-words">{title}</span>
       <div className="flex items-center gap-3 shrink-0">
         <strong>{amount}</strong>
@@ -885,7 +886,7 @@ function RecordRow({
 
 function StatCard({ title, value, icon }: { title: string; value: string; icon: string }) {
   return (
-    <div className="bg-[#0B1224] border border-slate-800 rounded-2xl p-5">
+    <div className="bg-[#0B1224] border border-indigo-500/30 rounded-2xl p-5">
       <div className="flex justify-between items-center mb-3">
         <p className="text-sm text-slate-400">{title}</p>
         <span className="text-2xl">{icon}</span>
