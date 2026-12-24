@@ -545,7 +545,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center">
+      <main className="min-h-screen bg-[#060B19] text-white flex items-center justify-center">
         {t.loading}
       </main>
     );
@@ -553,8 +553,8 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
 
   if (!businessId) {
     return (
-      <main className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-5">
-        <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-7">
+      <main className="min-h-screen bg-[#060B19] text-white flex items-center justify-center p-5">
+        <div className="w-full max-w-md bg-[#0B1224] border border-slate-800 rounded-2xl p-7">
           <h1 className="text-2xl font-bold mb-5">BUSINESS MANAGER</h1>
           <h2 className="text-xl font-semibold mb-2">{t.setup}</h2>
 
@@ -598,9 +598,9 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
+    <main className="min-h-screen bg-[#060B19] text-white">
       <div className="flex min-h-screen">
-        <aside className="hidden md:flex w-64 shrink-0 flex-col bg-slate-900 border-r border-slate-800 p-5">
+        <aside className="hidden md:flex w-64 shrink-0 flex-col bg-[#0B1224] border-r border-slate-800 p-5">
           <h1 className="text-xl font-extrabold mb-1">
             BUSINESS<span className="text-blue-500">.</span>
           </h1>
@@ -635,7 +635,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
         </aside>
 
         <section className="flex-1 min-w-0">
-          <header className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-slate-800 bg-slate-900">
+          <header className="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-slate-800 bg-[#0B1224]">
             <div>
               <h2 className="text-xl font-bold">{businessName}</h2>
               <p className="text-sm text-slate-400">{t.overview}</p>
@@ -644,6 +644,9 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
             <div className="flex gap-2">
               <button onClick={() => setLang("sw")} className={`px-3 py-2 rounded-lg text-sm ${lang === "sw" ? "bg-blue-600" : "bg-slate-800"}`}>SW</button>
               <button onClick={() => setLang("en")} className={`px-3 py-2 rounded-lg text-sm ${lang === "en" ? "bg-blue-600" : "bg-slate-800"}`}>EN</button>
+          {plan !== "PREMIUM" && !isSuperAdmin && (
+            <button onClick={() => { setUpgradeReason("Fungua AI Msaidizi isiyo na kikomo na vipengele vyote (TZS 10,000/mwezi)."); setShowUpgrade(true); }} className="px-3 py-2 rounded-lg bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-extrabold text-xs cursor-pointer">⭐ Pandisha PREMIUM</button>
+          )}
               <button onClick={logout} className="md:hidden px-3 py-2 rounded-lg bg-red-900 text-sm">{t.logout}</button>
               {isSuperAdmin && (
   <a
@@ -683,7 +686,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
                 </div>
 
                 <div className="grid lg:grid-cols-2 gap-5">
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                  <div className="bg-[#0B1224] border border-slate-800 rounded-2xl p-5">
                     <h3 className="font-semibold mb-4">{t.recentSales}</h3>
                     {sales.length === 0 ? <p className="text-slate-500 text-sm">{t.noData}</p> : sales.slice(0, 5).map((sale) => (
                       <div key={sale.id} className="flex justify-between border-b border-slate-800 py-3 text-sm">
@@ -693,7 +696,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
                     ))}
                   </div>
 
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+                  <div className="bg-[#0B1224] border border-slate-800 rounded-2xl p-5">
                     <h3 className="font-semibold mb-4">{t.recentExpenses}</h3>
                     {expenses.length === 0 ? <p className="text-slate-500 text-sm">{t.noData}</p> : expenses.slice(0, 5).map((expense) => (
                       <div key={expense.id} className="flex justify-between gap-3 border-b border-slate-800 py-3 text-sm">
@@ -780,7 +783,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
             {tab === "ai" && (
               <Section title={t.ai}>
                 <div className="flex flex-col gap-4">
-                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 flex items-center gap-3">
+                  <div className="bg-[#060B19] border border-slate-800 rounded-xl p-4 flex items-center gap-3">
                     <div className="text-4xl">🤖</div>
                     <div>
                       <h3 className="font-bold text-lg">BUSINESS MANAGER AI</h3>
@@ -788,7 +791,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
                     </div>
                   </div>
 
-                  <div className="min-h-72 max-h-[500px] overflow-y-auto bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-4">
+                  <div className="min-h-72 max-h-[500px] overflow-y-auto bg-[#060B19] border border-slate-800 rounded-xl p-4 space-y-4">
                     {aiMessages.length === 0 && (
                       <div className="text-center py-12">
                         <div className="text-5xl mb-4">🤖</div>
@@ -849,7 +852,7 @@ if (prof?.system_role === "super_admin") setIsSuperAdmin(true);
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+    <div className="bg-[#0B1224] border border-slate-800 rounded-2xl p-5">
       <h2 className="text-2xl font-bold mb-6">{title}</h2>
       {children}
     </div>
@@ -882,7 +885,7 @@ function RecordRow({
 
 function StatCard({ title, value, icon }: { title: string; value: string; icon: string }) {
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+    <div className="bg-[#0B1224] border border-slate-800 rounded-2xl p-5">
       <div className="flex justify-between items-center mb-3">
         <p className="text-sm text-slate-400">{title}</p>
         <span className="text-2xl">{icon}</span>
